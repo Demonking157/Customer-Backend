@@ -16,7 +16,7 @@ jobs:
       - name: Checkout frontend
         uses: actions/checkout@v4
         with:
-          repository: Demonking157/customer-form-frontend
+          repository: Demonking157/Customer-FrontEnd
           token: ${{ secrets.CROSS_REPO_TOKEN || github.token }}
           path: frontend
       - name: Setup Node.js
