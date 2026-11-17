@@ -1,0 +1,4 @@
+import {beforeAll,afterAll,describe,it,expect} from 'vitest';import request from 'supertest';
+process.env.DB_PATH=':memory:';const {ready}=await import('../src/app.js');const {db}=await import('../src/db.js');let app;beforeAll(async()=>{app=await ready()});afterAll(()=>db.close());
+const valid={fullName:'Hardik Jain',email:'hardik@example.com',phone:'+91 9876543210',dateOfBirth:'1995-01-01',address:'Serilingampalli',city:'Hyderabad',state:'Telangana',postalCode:'500019',occupation:'Engineer',annualIncome:1000000};
+describe('submission API',()=>{it('stores valid payload',async()=>{const r=await request(app).post('/api/submissions').send(valid);expect(r.status).toBe(201);expect(r.body.id).toBeTypeOf('number')});it('rejects incomplete payload',async()=>{const r=await request(app).post('/api/submissions').send({email:'bad'});expect(r.status).toBe(400)})});

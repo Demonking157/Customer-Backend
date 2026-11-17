@@ -1,0 +1,42 @@
+name: Cross-repository impact analysis
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  impact-analysis:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout backend
+        uses: actions/checkout@v4
+        with: {path: backend}
+      - name: Checkout frontend
+        uses: actions/checkout@v4
+        with:
+          repository: Demonking157/customer-form-frontend
+          token: ${{ secrets.CROSS_REPO_TOKEN || github.token }}
+          path: frontend
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm, cache-dependency-path: backend/package-lock.json}
+      - name: Install backend
+        working-directory: backend
+        run: npm ci
+      - name: Install frontend
+        working-directory: frontend
+        run: npm ci
+      - name: Test backend
+        working-directory: backend
+        env: {DB_PATH: ':memory:'}
+        run: npm test
+      - name: Cross-repository contract, frontend and API impact check
+        working-directory: backend
+        env: {FRONTEND_PATH: ../frontend}
+        run: node scripts/cross-repo-impact.js
+      - name: Upload impact report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: backend-impact-report, path: backend/impact-report.json, if-no-files-found: warn}

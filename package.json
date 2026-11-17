@@ -1,0 +1,6 @@
+{
+  "name":"customer-form-backend","private":true,"version":"1.0.0","type":"module",
+  "scripts":{"dev":"node --watch src/server.js","start":"node src/server.js","test":"vitest run","db:init":"node src/init-db.js"},
+  "dependencies":{"ajv":"latest","ajv-formats":"latest","cors":"latest","express":"latest","sqlite3":"latest"},
+  "devDependencies":{"supertest":"latest","vitest":"latest"}
+}

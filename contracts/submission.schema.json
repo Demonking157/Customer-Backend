@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/contracts/submission.schema.json",
+  "title": "CustomerFormSubmission",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "fullName",
+    "email",
+    "phone",
+    "dateOfBirth",
+    "address",
+    "city",
+    "state",
+    "postalCode",
+    "occupation",
+    "annualIncome"
+  ],
+  "properties": {
+    "fullName": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 100
+    },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "maxLength": 150
+    },
+    "phone": {
+      "type": "string",
+      "pattern": "^[0-9+() -]{7,20}$"
+    },
+    "dateOfBirth": {
+      "type": "string",
+      "format": "date"
+    },
+    "address": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 250
+    },
+    "city": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 100
+    },
+    "state": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 100
+    },
+    "postalCode": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9 -]{3,12}$"
+    },
+    "occupation": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 100
+    },
+    "annualIncome": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000
+    }
+  }
+}
